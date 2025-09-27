@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greatest Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  background: linear-gradient(135deg, #fff8e7, #e6ccff);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  color: #4b0082;
+}
+.floating-heart {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+  background-color: #d1b3ff;
+  transform: rotate(-45deg);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.9;
+}
+.floating-heart::before,
+.floating-heart::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #d1b3ff;
+}
+.floating-heart::before { top: -7.5px; left: 0; }
+.floating-heart::after { left: 7.5px; top: 0; }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(-45deg); opacity: 1; } 100% { transform: translateY(-150px) rotate(-45deg); opacity: 0; } }
+header {
+  text-align: center;
+  padding: 50px 20px;
+  color: #4b0082;
+  text-shadow: 1px 1px 3px #fff8e7;
+}
+header img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+.timeline {
+  position: relative;
+  margin: 50px auto;
+  max-width: 900px;
+  padding: 20px 0;
+  background: rgba(255,248,231,0.7);
+  border-radius: 15px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #d1b3ff, #c299ff);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+.timeline-event {
+  position: relative;
+  width: 45%;
+  padding: 20px;
+  box-sizing: border-box;
+  margin-bottom: 50px;
+  opacity: 0;
+  animation: fadeUp 1.5s ease forwards;
+  background: rgba(230,204,255,0.4);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.timeline-event.left { left: 0; text-align: right; }
+.timeline-event.right { left: 55%; text-align: left; }
+.timeline-event::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  width: 24px;
+  height: 24px;
+  background-color: #d1b3ff;
+  border: 4px solid #4b0082;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.timeline-event.left::before { right: -12px; }
+.timeline-event.right::before { left: -12px; }
+.timeline-event h3 { color: #6a0dad; margin-bottom: 8px; text-shadow: 1px 1px 2px #fff8e7; }
+.timeline-event p { color: #4b0082; }
+@keyframes fadeUp { 0% { transform: translateY(30px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.3); opacity:0.7; } }
+@media (max-width: 768px) {
+  .timeline-event, .timeline-event.left, .timeline-event.right { width: 90%; left: 5% !important; text-align: left; }
+  .timeline-event.left::before, .timeline-event.right::before { left: -12px; right: auto; }
+}
+.love-letter {
+  background: rgba(255,248,231,0.7);
+  padding: 30px 25px;
+  border-radius: 15px;
+  font-size: 1.3em;
+  color: #4b0082;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  margin: 40px auto;
+  max-width: 700px;
+  line-height: 1.8em;
+  text-shadow: 1px 1px 2px #fff8e7;
+}
+.love-letter::before, .love-letter::after {
+  content: '❤️';
+  position: absolute;
+  font-size: 2em;
+  opacity: 0.3;
+  animation: floatLetterHearts 4s infinite ease-in-out;
+}
+.love-letter::before { top: 10px; left: 10px; }
+.love-letter::after { bottom: 10px; right: 10px; }
+@keyframes floatLetterHearts { 0%,100% { transform: translateY(0); opacity:0.3; } 50% { transform: translateY(-15px); opacity:0.6; } }
+.play-music-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+}
+#play-music-btn {
+  background: #d1b3ff;
+  color: #4b0082;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 1.2em;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  text-shadow: 1px 1px 2px #fff8e7;
+}
+#play-music-btn:hover { transform: scale(1.05); background: #e6ccff; }
+#spotify-container { display:none; margin: 20px auto; max-width: 400px; }
+</style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="play-music-container">
+  <button id="play-music-btn">🎵 Play Music</button>
+</div>
+
+<div id="spotify-container">
+  <iframe style="border-radius:12px" 
+    src="https://open.spotify.com/embed/track/1fDFHXcykq4iw8Gg7s5hG9?utm_source=generator" 
+    width="100%" height="352" frameborder="0" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+    loading="lazy"></iframe>
+</div>
+
+<header>
+  <h1>Greatest Love</h1>
+  <img src="girlfriend.jpg" alt="My Love">
+</header>
+
+<section>
+  <h2 style="text-align:center;">Our Journey</h2>
+  <div class="timeline">
+    <div class="timeline-event left">
+      <h3>November 2024 💖</h3>
+      <p>The first time I said hi.</p>
+    </div>
+    <div class="timeline-event right">
+      <h3>May 2025 ✨</h3>
+      <p>The time we got back together.</p>
+    </div>
+    <div class="timeline-event left">
+      <h3>August 2025 🌸</h3>
+      <p>We grew closer and have been together ever since.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="text-align:center;">My Love Letter to You</h2>
+  <div class="love-letter">
+    <p id="typed-text"></p>
+  </div>
+</section>
+
+<script>
+const text = `Hi love, I only had 2 days to study coding and this is all I can come up with... (same message as before)`;
+let i = 0;
+function typeWriter() {
+  if(i < text.length) {
+    document.getElementById("typed-text").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 25);
+  }
+}
+document.addEventListener("DOMContentLoaded", typeWriter);
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('floating-heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.bottom = '-20px';
+  heart.style.backgroundColor = ['#ff66cc','#ff99cc','#d1b3ff','#e6ccff','#c299ff'][Math.floor(Math.random()*5)];
+  heart.style.animationDuration = (2+Math.random()*3) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 500);
+
+const timelineFaders = document.querySelectorAll('.timeline-event');
+const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+const timelineObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.animation = "fadeUp 1.5s ease forwards";
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+timelineFaders.forEach(fader => timelineObserver.observe(fader));
+
+const btn = document.getElementById('play-music-btn');
+const spotifyContainer = document.getElementById('spotify-container');
+btn.addEventListener('click', () => {
+  spotifyContainer.style.display = 'block';
+  btn.innerText = "🎵 Music Ready";
+  btn.disabled = true;
+});
+</script>
+
+</body>
+</html>
